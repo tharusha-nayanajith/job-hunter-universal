@@ -1,0 +1,92 @@
+{
+  "configured": true,
+  "candidate": {
+    "full_name": "Alex Rivera",
+    "headline": "Full-Stack Software Engineer · TypeScript, React, Python & Distributed Systems",
+    "summary": "Full-stack software engineer with experience building production TypeScript/React web applications, Python APIs, and automated cloud pipelines. Focused on reliable product delivery, clean architecture, and measurable user impact.",
+    "location": "Austin, United States",
+    "country": "United States",
+    "timezone": "America/Chicago",
+    "right_to_work": "United States (Authorized); Open to Remote Worldwide",
+    "availability": "Available with 2 weeks notice",
+    "email": "alex.rivera@example.com",
+    "phone": "+1 (555) 010-4821",
+    "github": "https://github.com/alexrivera-dev",
+    "linkedin": "https://www.linkedin.com/in/alex-rivera-example",
+    "portfolio": "https://alexrivera.example.dev",
+    "skills": {
+      "Languages": ["TypeScript", "Python", "JavaScript", "SQL", "Go"],
+      "Frontend": ["React", "Next.js", "Tailwind CSS", "Vite"],
+      "Backend & Data": ["Node.js", "FastAPI", "PostgreSQL", "Redis", "REST API"],
+      "Cloud & Testing": ["Docker", "AWS", "GitHub Actions", "Playwright", "Pytest"]
+    },
+    "education": [
+      {
+        "degree": "B.S. in Computer Science",
+        "institution": "State University of Technology",
+        "period": "2020 – 2024",
+        "details": "Coursework: Distributed Systems, Databases, Machine Learning, Software Engineering"
+      }
+    ],
+    "experience": [
+      {
+        "title": "Software Engineer",
+        "company": "Northstar Cloud Labs",
+        "period": "Jun 2024 – Present",
+        "stack": ["TypeScript", "React", "Python", "FastAPI", "PostgreSQL", "Docker"],
+        "highlights": [
+          "Built customer-facing workflow dashboards in React and TypeScript serving 12,000+ monthly active users.",
+          "Designed FastAPI microservices backed by PostgreSQL and Redis, cutting p95 query latency by 42%.",
+          "Added Playwright end-to-end tests and GitHub Actions CI checks covering critical billing flows."
+        ]
+      }
+    ],
+    "projects": [
+      {
+        "id": "pulse_metrics",
+        "name": "PulseMetrics — Lightweight Open-Source API Telemetry",
+        "year": "2025",
+        "url": "https://github.com/alexrivera-dev/pulsemetrics",
+        "stack": ["Go", "SQLite", "React", "TypeScript"],
+        "summary": "Self-hosted latency and error-budget monitor with zero-config SQLite storage and live SSE dashboards."
+      }
+    ],
+    "open_source": [],
+    "certifications": ["AWS Certified Developer – Associate"],
+    "languages": ["English (Native)", "Spanish (Conversational)"]
+  },
+  "preferences": {
+    "seniority": "junior",
+    "max_years_experience": 3,
+    "target_tracks": ["fullstack_swe", "backend_swe"],
+    "target_locations": ["Austin", "United States", "Remote", "Worldwide"],
+    "remote_preference": "remote_or_local",
+    "salary_expectation_local": "$95,000 – $120,000/year",
+    "salary_expectation_remote": "$90,000 – $115,000/year",
+    "high_value_keywords": [
+      "software engineer",
+      "full-stack",
+      "backend engineer",
+      "typescript",
+      "react",
+      "python",
+      "fastapi",
+      "node.js",
+      "postgresql",
+      "docker"
+    ],
+    "hard_reject_title_keywords": [
+      "senior",
+      "staff",
+      "principal",
+      "director",
+      "vp ",
+      "head of",
+      "accountant",
+      "sales executive"
+    ],
+    "allow_title_exceptions": [],
+    "hard_reject_body_patterns": ["5+ years", "6+ years", "7+ years", "10+ years"],
+    "one_shot_companies_require_manual_confirm": ["google", "microsoft", "meta", "amazon", "apple"]
+  }
+}

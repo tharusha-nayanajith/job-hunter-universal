@@ -1,0 +1,29 @@
+# Local secrets & runtime state (NEVER commit!)
+.env
+credentials.json
+token.json
+profile.json
+jobs.db
+jobs.db-wal
+jobs.db-shm
+jobs.db.bak*
+server.log
+*.log
+
+# Generated artifacts & browser profiles
+generated_cvs/
+outbox_drafts/
+chrome_profile/
+uploads/
+tmp/
+
+# Python & Node build artifacts
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+web/node_modules/
+web/dist/
+.DS_Store
+Thumbs.db
