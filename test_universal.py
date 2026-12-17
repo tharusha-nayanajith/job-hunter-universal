@@ -277,6 +277,70 @@ def test_onboarding_api_endpoints(tmp_path, monkeypatch):
     assert regions["itpro.lk"] == "sri_lanka"
 
 
+def test_agent_cli_end_to_end(tmp_path, monkeypatch, capsys):
+    import agent_cli
+    import build_cv
+    import collect
+    import db
+
+    test_db = tmp_path / "agent_jobs.db"
+    test_profile = tmp_path / "profile.json"
+    test_cvs = tmp_path / "generated_cvs"
+    test_outbox = tmp_path / "outbox_drafts"
+    cv_file = tmp_path / "maya_chen.docx"
+    cv_file.write_bytes(_make_docx_bytes(SAMPLE_SWE_CV))
+
+    monkeypatch.setattr(db, "DB_PATH", test_db)
+    monkeypatch.setattr(db, "PROFILE_PATH", test_profile)
+    monkeypatch.setattr(agent_cli, "DB_PATH", test_db)
+    monkeypatch.setattr(agent_cli, "PROFILE_PATH", test_profile)
+    monkeypatch.setattr(collect, "PROFILE_PATH", test_profile)
+    monkeypatch.setattr(build_cv, "OUT_DIR", test_cvs)
+    import autopilot
+    monkeypatch.setattr(autopilot, "OUTBOX_DIR", test_outbox)
+
+    def run_cli(*argv):
+        monkeypatch.setattr("sys.argv", ["agent_cli.py", *argv])
+        agent_cli.main()
+        return json.loads(capsys.readouterr().out)
+
+    # 1. Status starts unconfigured
+    st = run_cli("status")
+    assert st["ok"] is True and st["configured"] is False
+
+    # 2. Onboard CV via CLI --apply
+    ob = run_cli("onboard", str(cv_file), "--apply")
+    assert ob["ok"] is True and ob["applied"] is True
+    assert ob["profile"]["candidate"]["full_name"] == "Maya Chen"
+
+    # 3. Status is now configured
+    st2 = run_cli("status")
+    assert st2["configured"] is True
+    assert st2["candidate"]["full_name"] == "Maya Chen"
+
+    # 4. Import URL -> inspect -> decide -> build-cv -> draft-email
+    imp = run_cli("import-url", "https://jobs.ashbyhq.com/exampleco/12345", "--title", "Full-Stack Software Engineer", "--company", "ExampleCo", "--location", "Remote")
+    assert imp["ok"] is True
+    jid = imp["job_id"]
+
+    q = run_cli("queue", "--status", "needs_review")
+    assert q["count"] == 1 and q["items"][0]["id"] == jid
+
+    ins = run_cli("inspect", str(jid))
+    assert ins["ok"] is True and ins["prefill"]["available"] is True
+
+    dec = run_cli("decide", str(jid), "--status", "shortlisted", "--score", "8.9", "--reason", "Strong React + FastAPI match")
+    assert dec["ok"] is True
+
+    cv_res = run_cli("build-cv", str(jid))
+    assert cv_res["ok"] is True and cv_res["pages"] == 1
+
+    dr = run_cli("draft-email", str(jid))
+    assert dr["ok"] is True
+    assert "Maya Chen" in dr["subject"]
+    assert "Maya Chen" in dr["body"]
+
+
 def test_zero_personal_data_leak_in_repo():
     """Guardrail test ensuring zero personal identifiers ever enter the open-source repo."""
     forbidden = re.compile(r"tharusha|nayanajith|701726450|storyniche|revtheory|kanchayudha|cricai", re.I)

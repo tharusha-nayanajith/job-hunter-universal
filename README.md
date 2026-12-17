@@ -48,6 +48,27 @@ Review your auto-detected skills, seniority, tracks, keywords, and regional sour
 
 ---
 
+## Using with AI Agents (Claude Code, Codex, Antigravity, Cursor, T3 Code)
+
+This repo is **agent-native** out of the box. It ships with:
+- [`AGENTS.md`](AGENTS.md) & [`CLAUDE.md`](CLAUDE.md) — auto-loaded instructions and safety guardrails for Claude Code, Codex, Cursor, Antigravity, T3 Code, and OpenCode.
+- [`AGENT_PLAYBOOK.md`](AGENT_PLAYBOOK.md) — universal step-by-step job-hunt workflow (works for any user's CV).
+- [`agent_cli.py`](agent_cli.py) — deterministic JSON-output CLI (`status`, `onboard`, `collect`, `queue`, `inspect`, `review`, `decide`, `build-cv`, `draft-email`, `send`, `prefill`, `import-url`, `sync-replies`, `run`).
+
+### Ready-to-Paste Agent Prompts
+Open this repo in your favorite coding agent and paste:
+
+**1. First-time setup from your CV:**
+> "Read `AGENTS.md`. Onboard my CV at `C:\path\to\my_resume.pdf` using `agent_cli.py onboard`, show me the extracted profile, seniority, target tracks, and sources, and apply it once I confirm."
+
+**2. Daily / on-demand job hunt:**
+> "Follow `AGENT_PLAYBOOK.md` for my profile. Sync replies, collect new jobs, deep-review matches against `profile.json`, build tailored 1-page CVs for top matches, draft/send verified email applications within my limits, and summarize everything."
+
+**3. Help with portal jobs:**
+> "Check `agent_cli.py queue --status needs_review`, build 1-page tailored CVs if missing, and run `agent_cli.py prefill <job_id>` so I can review and submit them in Chrome."
+
+---
+
 ## Optional Configuration (`.env`)
 
 Copy `.env.example` to `.env` if you want direct email sending or optional LLM enhancement:
@@ -72,6 +93,8 @@ You can also configure Gmail SMTP/IMAP directly inside the Web UI under **Source
 
 | File / Folder | Purpose |
 |---|---|
+| `AGENTS.md` / `CLAUDE.md` / `AGENT_PLAYBOOK.md` | Universal AI agent instructions, safety guardrails, and daily run playbook |
+| `agent_cli.py` | Structured JSON CLI for AI agents (`status`, `onboard`, `collect`, `review`, `build-cv`, `send`, `prefill`, etc.) |
 | `cv_parser.py` | Universal PDF / DOCX / TXT CV parser & automatic preference/source adapter |
 | `build_cv.py` + `templates/universal_cv.html` | Dynamic 1-page ATS PDF CV renderer with automatic page-fit tightening |
 | `collect.py` + `rekiya.py` | Multi-source job collector + profile-driven pre-scorer + manual URL importer |
