@@ -1,3 +1,5 @@
+![Job Hunter Universal](docs/cover.png)
+
 # Job Hunter Universal
 
 A local-first, privacy-respecting **Job Discovery, Tailored 1-Page ATS CV Generator, and Application Autopilot** that automatically adapts to **any user's CV**.
